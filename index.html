@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>閩南語第一單元評量測驗</title>
+    <style>
+        body { 
+            font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; 
+            background-color: #f0f8ff; 
+            padding: 20px; 
+            line-height: 1.6;
+            color: #333;
+        }
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08); 
+        }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 5px; }
+        h2 { color: #7f8c8d; text-align: center; font-size: 1.2em; margin-top: 0; margin-bottom: 30px; }
+        
+        .audio-section { 
+            text-align: center; 
+            margin-bottom: 30px; 
+            padding: 20px; 
+            background: #e8f4f8; 
+            border-radius: 8px; 
+            border-left: 5px solid #3498db;
+        }
+        audio { width: 100%; max-width: 400px; margin-top: 10px; }
+        
+        .section { margin-bottom: 40px; }
+        .section-title { 
+            font-size: 1.3em; 
+            color: #d35400; 
+            border-bottom: 2px solid #e67e22; 
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .question-block { 
+            margin-bottom: 25px; 
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        .question-text { font-weight: bold; font-size: 1.1em; margin-bottom: 15px; color: #2c3e50; }
+        
+        .options { margin-left: 20px; }
+        .option-label { 
+            display: block; 
+            margin-bottom: 10px; 
+            cursor: pointer; 
+            padding: 5px;
+            border-radius: 4px;
+        }
+        .option-label:hover { background-color: #eef2f5; }
+        
+        .word-bank { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 10px; 
+            margin-bottom: 20px; 
+            padding: 15px; 
+            background: #fff8e1; 
+            border-radius: 8px; 
+            border: 1px dashed #ffc107; 
+        }
+        .word-bank-title { font-weight: bold; width: 100%; margin-bottom: 5px; color: #d35400; }
+        .word { 
+            background: #ffe082; 
+            padding: 6px 12px; 
+            border-radius: 20px; 
+            font-weight: bold; 
+            color: #5d4037;
+        }
+        
+        select { 
+            padding: 8px; 
+            font-size: 1em; 
+            margin: 0 5px; 
+            border-radius: 5px; 
+            border: 1px solid #ccc; 
+            background-color: white;
+            cursor: pointer;
+        }
+        
+        .submit-btn { 
+            display: block; 
+            width: 100%; 
+            padding: 15px; 
+            background: #27ae60; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 1.3em; 
+            font-weight: bold;
+            cursor: pointer; 
+            margin-top: 30px; 
+            transition: background 0.3s; 
+        }
+        .submit-btn:hover { background: #2ecc71; }
+        
+        .result { 
+            margin-top: 30px; 
+            padding: 20px;
+            font-size: 1.3em; 
+            font-weight: bold; 
+            text-align: center; 
+            border-radius: 8px;
+            display: none;
+        }
+        .result.show { display: block; background: #eaeded; }
+        .score-high { color: #27ae60; }
+        .score-low { color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>閩南語10 第一單元 評量測驗</h1>
+        <h2>（第1~2課）</h2>
+
+        <div class="audio-section">
+            <p><strong>請先聆聽測驗音檔，再進行作答：</strong></p>
+            <audio controls>
+                <source src="http://googleusercontent.com/file_content/0" type="audio/mpeg">
+                您的瀏覽器不支援音訊播放，請確認音檔連結是否有效。
+            </audio>
+        </div>
+
+        <form id="quizForm">
+            <div class="section">
+                <h3 class="section-title">一、斟酌聽，共正確的答案選出來。（20分）</h3>
+                
+                <div class="question-block">
+                    <div class="question-text">1. 請問，伊上有可能去佗位？</div>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="q1" value="1"> (1) 學校</label>
+                        <label class="option-label"><input type="radio" name="q1" value="2"> (2) 衛生所</label>
+                        <label class="option-label"><input type="radio" name="q1" value="3"> (3) 圖書館</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">2. 請問，伊較好是去佗位？</div>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="q2" value="1"> (1) 圖書館</label>
+                        <label class="option-label"><input type="radio" name="q2" value="2"> (2) 警察局</label>
+                        <label class="option-label"><input type="radio" name="q2" value="3"> (3) 環保局</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">3. 請問，伊應該去佗位才揣會著？</div>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="q3" value="1"> (1) 超市</label>
+                        <label class="option-label"><input type="radio" name="q3" value="2"> (2) 圖書館</label>
+                        <label class="option-label"><input type="radio" name="q3" value="3"> (3) 警察局</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">4. 請問，伊應該共物件提去佗位才著？</div>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="q4" value="1"> (1) 警察局</label>
+                        <label class="option-label"><input type="radio" name="q4" value="2"> (2) 縣(市)政府</label>
+                        <label class="option-label"><input type="radio" name="q4" value="3"> (3) 衛生所</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">二、斟酌聽，共正確的拼音選出來。（20分）</h3>
+                
+                <div class="question-block">
+                    <div class="question-text">1. 「湯」匙仔</div>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="p1" value="sng"> sng</label>
+                        <label class="option-label"><input type="radio" name="p1" value="tng"> tng</label>
+                        <label class="option-label"><input type="radio" name="p1" value="thng"> thng</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">2. 火「光」</div>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="p2" value="kng"> kng</label>
+                        <label class="option-label"><input type="radio" name="p2" value="nng"> nng</label>
+                        <label class="option-label"><input type="radio" name="p2" value="khng"> khng</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">3. 「 𬦰 」山</div>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="p3" value="beh"> beh</label>
+                        <label class="option-label"><input type="radio" name="p3" value="seh"> seh</label>
+                        <label class="option-label"><input type="radio" name="p3" value="peh"> peh</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text">4. 「拍」火</div>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="p4" value="pah"> pah</label>
+                        <label class="option-label"><input type="radio" name="p4" value="phah"> phah</label>
+                        <label class="option-label"><input type="radio" name="p4" value="bah"> bah</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">三、共適當的語詞添入去，完成造句。（40分）</h3>
+                <div class="word-bank">
+                    <div class="word-bank-title">參考字詞：</div>
+                    <span class="word">擲</span><span class="word">𬦰</span><span class="word">攑</span>
+                    <span class="word">擛</span><span class="word">走</span><span class="word">行</span>
+                    <span class="word">覆</span><span class="word">扞</span><span class="word">跍</span>
+                    <span class="word">𢯾</span><span class="word">揣</span><span class="word">覕</span>
+                    <span class="word">抹</span><span class="word">捾</span><span class="word">指</span><span class="word">揹</span>
+                </div>
+                
+                <div class="question-block">
+                    <p class="question-text">1. 拄著地動愛按怎？ 
+                        <select name="f1"><option value="">--請選擇--</option><option value="覆">覆</option><option value="扞">扞</option><option value="擛">擛</option><option value="揣">揣</option><option value="擲">擲</option><option value="捾">捾</option><option value="攑">攑</option><option value="覕">覕</option></select> 
+                        咧、掩護、
+                        <select name="f2"><option value="">--請選擇--</option><option value="覆">覆</option><option value="扞">扞</option><option value="擛">擛</option><option value="揣">揣</option><option value="擲">擲</option><option value="捾">捾</option><option value="攑">攑</option><option value="覕">覕</option></select> 
+                        予在。
+                    </p>
+                </div>
+                <div class="question-block">
+                    <p class="question-text">2. 阿華的筆無去矣，伊 
+                        <select name="f3"><option value="">--請選擇--</option><option value="覆">覆</option><option value="扞">扞</option><option value="擛">擛</option><option value="揣">揣</option><option value="擲">擲</option><option value="捾">捾</option><option value="攑">攑</option><option value="覕">覕</option></select> 
+                        手叫我過去幫伊鬥 
+                        <select name="f4"><option value="">--請選擇--</option><option value="覆">覆</option><option value="扞">扞</option><option value="擛">擛</option><option value="揣">揣</option><option value="擲">擲</option><option value="捾">捾</option><option value="攑">攑</option><option value="覕">覕</option></select>。
+                    </p>
+                </div>
+                <div class="question-block">
+                    <p class="question-text">3. 彼粒蘋果已經歹去矣，緊提去 
+                        <select name="f5"><option value="">--請選擇--</option><option value="覆">覆</option><option value="扞">扞</option><option value="擛">擛</option><option value="揣">揣</option><option value="擲">擲</option><option value="捾">捾</option><option value="攑">攑</option><option value="覕">覕</option></select> 
+                        掉。
+                    </p>
+                </div>
+                <div class="question-block">
+                    <p class="question-text">4. 阿明 
+                        <select name="f6"><option value="">--請選擇--</option><option value="覆">覆</option><option value="扞">扞</option><option value="擛">擛</option><option value="揣">揣</option><option value="擲">擲</option><option value="捾">捾</option><option value="攑">攑</option><option value="覕">覕</option></select> 
+                        水桶去貯水，準備欲來攄塗跤。
+                    </p>
+                </div>
+                <div class="question-block">
+                    <p class="question-text">5. 伊出門無偌久就隨落雨，趕緊傱轉來厝裡 
+                        <select name="f7"><option value="">--請選擇--</option><option value="覆">覆</option><option value="扞">扞</option><option value="擛">擛</option><option value="揣">揣</option><option value="擲">擲</option><option value="捾">捾</option><option value="攑">攑</option><option value="覕">覕</option></select> 
+                        雨傘。
+                    </p>
+                </div>
+            </div>
+
+            <button type="button" class="submit-btn" onclick="calculateScore()">送出測驗看分數</button>
+            <div id="resultDisplay" class="result"></div>
+        </form>
+    </div>
+
+    <script>
+        function calculateScore() {
+            // 根據卷面設定解答 [cite: 27, 29, 31, 32, 36, 37, 38, 39, 40]
+            const correctAnswers = {
+                q1: "2", // 衛生所
+                q2: "2", // 警察局 (依常見情境預設)
+                q3: "3", // 警察局 (依常見情境預設)
+                q4: "1", // 警察局
+                p1: "thng", // 湯
+                p2: "kng",  // 光
+                p3: "peh",  // 𬦰
+                p4: "phah", // 拍
+                f1: "覆",
+                f2: "扞",
+                f3: "擛",
+                f4: "揣",
+                f5: "擲",
+                f6: "捾",
+                f7: "攑"
+            };
+
+            let totalCorrect = 0;
+            const totalQuestions = Object.keys(correctAnswers).length;
+
+            for (let key in correctAnswers) {
+                let userAns;
+                if (key.startsWith('f')) {
+                    userAns = document.querySelector(`select[name="${key}"]`).value;
+                } else {
+                    let checkedRadio = document.querySelector(`input[name="${key}"]:checked`);
+                    userAns = checkedRadio ? checkedRadio.value : null;
+                }
+                
+                if (userAns === correctAnswers[key]) {
+                    totalCorrect++;
+                }
+            }
+
+            // 計算百分比分數
+            let finalScore = Math.round((totalCorrect / totalQuestions) * 100);
+            let resultDiv = document.getElementById('resultDisplay');
+            
+            let feedback = "";
+            if(finalScore === 100) {
+                feedback = "太棒了！全部答對！👏";
+            } else if(finalScore >= 60) {
+                feedback = "及格了！繼續加油！💪";
+            } else {
+                feedback = "閣加油！多聽多練就會進步！📚";
+            }
+
+            resultDiv.innerHTML = `您的總分是：<span class="${finalScore >= 60 ? 'score-high' : 'score-low'}">${finalScore} 分</span> (${totalCorrect}/${totalQuestions})<br><br>${feedback}`;
+            resultDiv.classList.add('show');
+            
+            // 捲動到結果處
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
